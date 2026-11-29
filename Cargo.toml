@@ -81,10 +81,7 @@ waterui-image = { path = "." }
 nami = { git = "https://github.com/water-rs/nami", branch = "main" }
 nami-core = { git = "https://github.com/water-rs/nami", branch = "main" }
 nami-derive = { git = "https://github.com/water-rs/nami", branch = "main" }
-# The renderer-agnostic fork pins the framework relies on. `block` declares
-# the Blocks ABI symbol as real storage; the `xcb` pin is the shared head the
-# framework's other crates take.
-block = { git = "https://github.com/Dicklesworthstone/rust-block", rev = "b39ae859d1ee8e8cb5eef6a516471f1578d26b96" }
+# The `xcb` fork pin is the shared head the framework's other crates take.
 xcb = { git = "https://github.com/rust-x-bindings/rust-xcb", rev = "ae3b2cd080e78173223038ccbebdc644eaf4a9ad" }
 
 # suiteki 0.1.1 on crates.io implements nami-core 0.3's `Signal`; suiteki's
