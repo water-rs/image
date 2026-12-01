@@ -4,9 +4,6 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
-[features]
-dev = ["waterui/dynamic_linking"]
-
 [dependencies]
 waterui = { version = "0.5.2", features = ["image", "effects"] }
 waterui-image = { path = "../.." }
