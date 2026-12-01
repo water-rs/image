@@ -106,17 +106,20 @@ filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "core/
 # the graph must resolve to this one source — a registry `waterui-core` beside
 # the facade's own path dependencies gives two `View` traits in one graph.
 waterui = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
+waterui-accessibility = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-capture = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
+waterui-color = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-core = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-dylib = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-form = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
+waterui-interaction = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
@@ -126,6 +129,7 @@ waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "co
 waterui-resources = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
+waterui-structural-transition = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-text = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-url = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
 waterui-video = { git = "https://github.com/water-rs/waterui", branch = "core/move-signal-helpers" }
