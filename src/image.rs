@@ -37,9 +37,7 @@ use waterui_core::layout::{
     StretchAxis, UnitPoint,
 };
 use waterui_core::reactive::watcher::BoxWatcherGuard;
-use waterui_core::{
-    AnyView, Binding, Computed, Environment, Signal, SignalExt, View, binding, flatten_signal,
-};
+use waterui_core::{AnyView, Binding, Computed, Environment, Signal, SignalExt, View, binding};
 #[cfg(feature = "gpu")]
 use waterui_graphics::canvas::Drawing;
 use waterui_graphics::canvas::{Canvas, ImageStatus, Sampling};
@@ -51,6 +49,7 @@ use waterui_graphics::{OffscreenError, OffscreenImage, OffscreenRenderer, Offscr
 use waterui_layout::{
     ContentMode, Layout, SubView, SubviewPlacement, container::FixedContainer, frame,
 };
+use waterui_signal::flatten_signal;
 
 use crate::codec::{self, DecodedRgba};
 #[cfg(feature = "gpu")]

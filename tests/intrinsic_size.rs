@@ -8,7 +8,7 @@
 use hydrolysis_m3::Material3;
 use waterui::accessibility::AccessibilityRole;
 use waterui::component::{hstack, text};
-use waterui::layout::scroll::ScrollView;
+use waterui::layout::scroll::{Axis, ScrollView};
 use waterui::{AnyView, View, ViewExt as _};
 use waterui_image::{ContentMode, Image, reactive_image};
 use waterui_testing::{OffscreenApp, Role, ui};
@@ -62,7 +62,7 @@ fn a_resizable_image_keeps_its_aspect_ratio_on_an_unconstrained_axis() {
                     Some(mode) => image.content_mode(mode),
                     None => image,
                 };
-                ScrollView::vertical(labelled(image))
+                ScrollView::new(Axis::Vertical, labelled(image))
             });
         assert_close(bounds(&mut app), (200.0, 50.0));
     }
@@ -140,8 +140,8 @@ fn non_resizable_images_only_scale_down() {
                     };
                     let view = labelled(view);
                     match open_axes {
-                        2 => AnyView::new(ScrollView::both(view)),
-                        1 => AnyView::new(ScrollView::vertical(view)),
+                        2 => AnyView::new(ScrollView::new(Axis::All, view)),
+                        1 => AnyView::new(ScrollView::new(Axis::Vertical, view)),
                         _ => AnyView::new(view),
                     }
                 });
@@ -158,9 +158,10 @@ fn a_reactive_image_remeasures_when_its_pixels_change() {
         .theme(Material3::defaults())
         .viewport(480, 1)
         .mount_offscreen(move || {
-            ScrollView::vertical(labelled(
-                view.borrow_mut().take().expect("image is mounted once"),
-            ))
+            ScrollView::new(
+                Axis::Vertical,
+                labelled(view.borrow_mut().take().expect("image is mounted once")),
+            )
         });
     // An image with no pixels answers a zero size, so it has no accessibility
     // element until it has something to show.

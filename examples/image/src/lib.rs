@@ -11,7 +11,7 @@ use waterui::Url;
 use waterui::app::App;
 use waterui::graphics::FilterViewExt;
 use waterui::media::Photo;
-use waterui::media::photo::Event as PhotoEvent;
+use waterui::media::photo::PhotoEvent;
 use waterui::prelude::slider::slider;
 use waterui::prelude::*;
 use waterui::preview;
@@ -55,8 +55,8 @@ fn original_image_section() -> impl View {
 
 /// Section showing Photo loading from URL with interactive blur control
 fn photo_section() -> impl View {
-    let blur_value = Binding::f64(2.0);
-    let status_message: Binding<String> = Binding::container(String::from("Loading..."));
+    let blur_value = Binding::new(2.0_f64);
+    let status_message: Binding<String> = Binding::new(String::from("Loading..."));
 
     // Photo with reactive blur - blur updates in real-time as slider moves
     let photo = Photo::new("https://picsum.photos/200/150")
@@ -87,10 +87,9 @@ fn photo_section() -> impl View {
 
 /// Section with custom URL input and load button
 fn custom_url_section() -> impl View {
-    let url_input: Binding<Str> = Binding::container(Str::from("https://picsum.photos/300/200"));
-    let blur_value = Binding::f64(0.0);
-    let status_message: Binding<String> =
-        Binding::container(String::from("Enter a URL and click Load"));
+    let url_input: Binding<Str> = Binding::new(Str::from("https://picsum.photos/300/200"));
+    let blur_value = Binding::new(0.0_f64);
+    let status_message: Binding<String> = Binding::new(String::from("Enter a URL and click Load"));
     let (handler, photo_view) = Dynamic::<AnyView>::new();
 
     // Set initial placeholder
@@ -162,7 +161,7 @@ fn custom_url_section() -> impl View {
 
 #[preview]
 fn image_preview() -> impl View {
-    let blur_value = Binding::f64(2.0);
+    let blur_value = Binding::new(2.0_f64);
 
     scroll(
         vstack((
