@@ -79,9 +79,6 @@ pollster = "1.0"
 # records the exact commit.
 [patch.crates-io]
 waterui-image = { path = "." }
-nami = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-core = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-derive = { git = "https://github.com/water-rs/nami", branch = "main" }
 # The `xcb` fork pin is the shared head the framework's other crates take.
 xcb = { git = "https://github.com/rust-x-bindings/rust-xcb", rev = "ae3b2cd080e78173223038ccbebdc644eaf4a9ad" }
 
