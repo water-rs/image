@@ -99,6 +99,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: uv run "${{ steps.test-fonts.outputs.script }}"
       - uses: taiki-e/install-action@nextest
+      - name: Build test binaries for WARP staging on Windows
+        if: runner.os == 'Windows'
+        run: cargo nextest run --no-run --workspace --all-targets --all-features --exclude '*-example'
+      - name: Install current WARP on Windows
+        if: runner.os == 'Windows'
+        uses: water-rs/waterui/.github/actions/install-warp@main
+        with:
+          profile-dirs: target/debug
       # `*-example` stays out of the `--all-features` pass: its `dev` feature
       # turns on `waterui/dynamic_linking`, which pulls in `waterui-dylib` —
       # a ~77k-symbol DLL that overflows the PE export-table limit of 65535,
