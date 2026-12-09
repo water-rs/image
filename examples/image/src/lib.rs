@@ -15,7 +15,7 @@ use waterui::media::photo::PhotoEvent;
 use waterui::prelude::slider::slider;
 use waterui::prelude::*;
 use waterui::preview;
-use waterui_image::Image;
+use waterui_image::{ContentMode, Image};
 
 // Note: filtrate is re-exported through waterui::media as Filter
 
@@ -158,6 +158,54 @@ fn custom_url_section() -> impl View {
         )),
     ))
     .padding()
+}
+
+/// Four-quarter wide test image for demonstrating content-mode placement.
+fn content_mode_source() -> Image {
+    const WIDTH: u32 = 128;
+    const HEIGHT: u32 = 32;
+    let mut pixels = Vec::with_capacity((WIDTH * HEIGHT * 4) as usize);
+    for y in 0..HEIGHT {
+        for x in 0..WIDTH {
+            let quarter = x * 4 / WIDTH;
+            let border = x < 2 || y < 2 || x >= WIDTH - 2 || y >= HEIGHT - 2;
+            let colour = if border {
+                [0, 0, 0, 255]
+            } else if x < 8 && y < 8 {
+                [255, 0, 255, 255]
+            } else {
+                match quarter {
+                    0 => [255, 0, 0, 255],
+                    1 => [0, 255, 0, 255],
+                    2 => [0, 0, 255, 255],
+                    _ => [255, 255, 255, 255],
+                }
+            };
+            pixels.extend_from_slice(&colour);
+        }
+    }
+    Image::new(pixels, WIDTH, HEIGHT)
+}
+
+#[preview(width = 256, height = 256)]
+fn image_stretch() -> impl View {
+    content_mode_source().resizable().size(256.0, 256.0)
+}
+
+#[preview(width = 256, height = 256)]
+fn image_fit() -> impl View {
+    content_mode_source()
+        .resizable()
+        .content_mode(ContentMode::Fit)
+        .size(256.0, 256.0)
+}
+
+#[preview(width = 256, height = 256)]
+fn image_fill() -> impl View {
+    content_mode_source()
+        .resizable()
+        .content_mode(ContentMode::Fill)
+        .size(256.0, 256.0)
 }
 
 #[preview]
