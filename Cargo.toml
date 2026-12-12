@@ -4,7 +4,7 @@ resolver = "2"
 
 [package]
 name = "waterui-image"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.100"
 authors = ["Lexo Liu <me@lexo.cool>"]
@@ -43,10 +43,10 @@ default = ["gpu"]
 gpu = ["waterui-graphics/gpu"]
 
 [dependencies]
-waterui-core = { version = ">=0.5.0, <0.7" }
-waterui-signal = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-graphics = { version = ">=0.5.0, <0.7", default-features = false }
-waterui-layout = { version = ">=0.5.0, <0.7" }
+waterui-core = "0.6.0"
+waterui-signal = "0.6.0"
+waterui-graphics = { version = "0.6.0", default-features = false }
+waterui-layout = "0.6.0"
 half = { version = "2.7", default-features = false }
 num-traits = { version = "0.2", default-features = false }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff"] }
@@ -63,80 +63,77 @@ waterkit-codec = { version = "0.4.0", default-features = false, features = ["sof
 waterkit-codec = { version = "0.4.0", default-features = false }
 
 [dev-dependencies]
-waterui = ">=0.5.2, <0.7"
-waterui-graphics = { version = ">=0.5.1, <0.7", features = ["image-decode"] }
-waterui-testing = ">=0.5.1, <0.7"
+waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-graphics = { version = "0.6.0", features = ["image-decode"] }
+waterui-testing = { git = "https://github.com/water-rs/waterui", branch = "main" }
 # The layout tests mount a scroll view, whose scrollbars need a widget theme the
 # default test theme does not carry.
-hydrolysis-m3 = "0.3.1"
+hydrolysis-m3 = { git = "https://github.com/water-rs/hydrolysis-m3", branch = "main" }
 # The render tests compare colours by CIEDE2000, the perceptual difference.
 palette = { version = "0.7.7", default-features = false, features = ["std"] }
 pollster = "1.0"
 
-# Third-party forks the framework itself patches; a registry dependency does
-# not carry its own patch table, so they are repeated here so this graph
-# resolves the same sources as water-rs/waterui's `main`; `Cargo.lock`
-# records the exact commit.
+# Patch unpublished Layer 2 dev/example crates to `water-rs/waterui`'s `main`,
+# while redirecting published Layer 1 crates back to crates.io below.
 [patch.crates-io]
 waterui-image = { path = "." }
 
-# The Cherenkov engine family lives in water-rs/waterui under `graphics/`
-# (water-rs/waterui#1449). `filtrate`/`filtrate-core`/`filtrate-derive` are
-# the members the `.filter(F)` / `.effect(E)` types ride on, so every filtrate
-# in the graph must come from the same framework commit or a filter type built
-# on one side is a different type on the other.
-cherenkov = { git = "https://github.com/water-rs/waterui", branch = "main" }
-cherenkov-cpu = { git = "https://github.com/water-rs/waterui", branch = "main" }
-cherenkov-gpu = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "main" }
-
-# The framework on the waterui branch named above. Every `waterui-*` crate in
-# the graph must resolve to this one source — a registry `waterui-core` beside
-# the facade's own path dependencies gives two `View` traits in one graph.
+# Layer 2 framework/backend crates not yet published against Layer 1 0.6.0.
 waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-accessibility = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-animation = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-capture = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-color = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-form = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-interaction = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-media = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-resources = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-structural-transition = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-text = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-url = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-backend-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-media = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-preview-protocol = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-testing = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-watcher-set = { git = "https://github.com/water-rs/waterui", branch = "main" }
-
-# The extracted component crates the facade and the test graph name, each on
-# the source water-rs/waterui's own patch table names on the branch above.
-# `waterui-image` itself is the local crate, patched at the top of the table.
+hydrolysis = { git = "https://github.com/water-rs/waterui", branch = "main" }
+hydrolysis-m3 = { git = "https://github.com/water-rs/hydrolysis-m3", branch = "main" }
 waterui-svg = { git = "https://github.com/water-rs/svg", branch = "main" }
 
-# The mounted-test host stack rides the sources the framework's own patch
-# table names: `hydrolysis` lives in-tree at `backends/hydrolysis`
-# (water-rs/waterui#1428), so it resolves from the same framework source as
-# every `waterui-*` crate; its Material 3 theme follows `hydrolysis-m3`'s
-# `main`.
-hydrolysis = { git = "https://github.com/water-rs/waterui", branch = "main" }
-hydrolysis-style = { git = "https://github.com/water-rs/waterui", branch = "main" }
-hydrolysis-m3 = { git = "https://github.com/water-rs/hydrolysis-m3", branch = "main" }
+# Redirect Layer 1 crates referenced by git Layer 2 dev/example dependencies
+# (`waterui`, `waterui-testing`, `hydrolysis`) to their published crates.io
+# releases so the workspace resolves a single copy of `waterui-core 0.6.0`.
+[patch."https://github.com/water-rs/waterui"]
+apple-availability = "0.6.0"
+cherenkov = "0.1.0"
+cherenkov-cpu = "0.1.0"
+cherenkov-gpu = "0.1.0"
+cherenkov-record = "0.1.0"
+cherenkov-shader = "0.2.0"
+cherenkov-simd = "0.1.0"
+cherenkov-stroke = "0.2.0"
+cocoa-ui = "0.1.0"
+filtrate = "0.3.0"
+filtrate-core = "0.3.0"
+filtrate-derive = "0.2.0"
+hydrolysis-style = "0.6.0"
+waterui-accessibility = "0.6.0"
+waterui-animation = "0.6.0"
+waterui-apple-menu = "0.6.0"
+waterui-assets-core = "0.6.0"
+waterui-assets-macros = "0.6.0"
+waterui-assets-planner = "0.6.0"
+waterui-capture = "0.6.0"
+waterui-color = "0.6.0"
+waterui-contract = "0.6.0"
+waterui-controls = "0.6.0"
+waterui-core = "0.6.0"
+waterui-easing = "0.6.0"
+waterui-form = "0.6.0"
+waterui-frame-rate = "0.6.0"
+waterui-graphics = "0.6.0"
+waterui-interaction = "0.6.0"
+waterui-layout = "0.6.0"
+waterui-locale = "0.6.0"
+waterui-locale-parser = "0.6.0"
+waterui-macros = "0.6.0"
+waterui-meta = "0.6.0"
+waterui-navigation = "0.6.0"
+waterui-resources = "0.6.0"
+waterui-shape = "0.6.0"
+waterui-signal = "0.6.0"
+waterui-structural-transition = "0.6.0"
+waterui-text = "0.6.0"
+waterui-url = "0.6.0"
+waterui-watcher-set = "0.6.0"
