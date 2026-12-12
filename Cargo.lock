@@ -2037,8 +2037,8 @@ dependencies = [
 
 [[package]]
 name = "hydrolysis-m3"
-version = "0.3.1"
-source = "git+https://github.com/water-rs/hydrolysis-m3?branch=main#c93e22dd2594ee3f6de7758ceb5d049b8346a088"
+version = "0.4.0"
+source = "git+https://github.com/water-rs/hydrolysis-m3?branch=main#edb5eda92d105485f9a2b408909ff10ba21623cc"
 dependencies = [
  "executor-core",
  "hydrolysis-style",
@@ -6265,7 +6265,7 @@ dependencies = [
 
 [[package]]
 name = "waterui-image"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "half",
  "hydrolysis-m3",
@@ -7832,3 +7832,8 @@ dependencies = [
  "syn 3.0.10",
  "winnow",
 ]
+
+[[patch.unused]]
+name = "hydrolysis-m3"
+version = "0.3.1"
+source = "git+https://github.com/water-rs/hydrolysis-m3?branch=main#c93e22dd2594ee3f6de7758ceb5d049b8346a088"
