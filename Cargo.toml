@@ -43,10 +43,10 @@ default = ["gpu"]
 gpu = ["waterui-graphics/gpu"]
 
 [dependencies]
-waterui-core = { version = "0.5.0" }
-waterui-signal = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-graphics = { version = "0.5.0", default-features = false }
-waterui-layout = { version = "0.5.0" }
+waterui-core = { version = ">=0.5.0, <0.7" }
+waterui-signal = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-graphics = { version = ">=0.5.0, <0.7", default-features = false }
+waterui-layout = { version = ">=0.5.0, <0.7" }
 half = { version = "2.7", default-features = false }
 num-traits = { version = "0.2", default-features = false }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff"] }
@@ -63,9 +63,9 @@ waterkit-codec = { version = "0.4.0", default-features = false, features = ["sof
 waterkit-codec = { version = "0.4.0", default-features = false }
 
 [dev-dependencies]
-waterui = "0.5.2"
-waterui-graphics = { version = "0.5.1", features = ["image-decode"] }
-waterui-testing = "0.5.1"
+waterui = ">=0.5.2, <0.7"
+waterui-graphics = { version = ">=0.5.1, <0.7", features = ["image-decode"] }
+waterui-testing = ">=0.5.1, <0.7"
 # The layout tests mount a scroll view, whose scrollbars need a widget theme the
 # default test theme does not carry.
 hydrolysis-m3 = "0.3.1"
