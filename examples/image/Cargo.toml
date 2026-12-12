@@ -5,5 +5,5 @@ edition = "2024"
 publish = false
 
 [dependencies]
-waterui = { version = "0.5.2", features = ["image", "effects"] }
+waterui = { version = ">=0.5.2, <0.7", features = ["image", "effects"] }
 waterui-image = { path = "../.." }
